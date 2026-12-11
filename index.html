@@ -152,7 +152,7 @@
       <b>한 해 총운</b> — 상괘·중괘·하괘 세 숫자로 세운 괘와 한 해의 바탕·전개·마무리를 행동으로 적었습니다.<br>
       <b>분야별 풀이</b> — 돈, 일·직장, 사람 관계, 건강 네 분야를 상괘에 따라 따로 풀었습니다.<br>
       <b>분기별 흐름</b> — 1~3월, 4~6월, 7~9월, 10~12월을 중괘 흐름에 따라 나눠 적었습니다.<br>
-      <b>12개월 월별 풀이</b> — 음력 정월부터 섣달까지, 달마다 월건·절기·큰달/작은달과 '이 달 한 가지 행동'을 보여줍니다.<br>
+      <b>양력 12개월 월별 풀이</b> — 양력 1월부터 12월까지 달마다 따로 나눠, 월건·절기·양력 일수와 '이 달 한 가지 행동'을 보여줍니다.<br>
       <b>계산 과정 공개</b> — 괘 번호가 어디서 왔는지, 계산식을 결과 화면에서 전부 펼쳐 볼 수 있습니다.
     </div>
     <p class="foot">아래 풀이는 전통 원문 구절을 옮긴 것이 아니라, 상·중·하괘의 뜻과 절기·월건을 근거로 풀어 쓴 <b>현대 해설</b>입니다. 원문 대조가 끝난 괘 이름과 시구만 따로 표시합니다.</p>
@@ -172,7 +172,7 @@
     <p class="foot">
       <b>출처와 한계.</b> 작괘법은 한국민족문화대백과사전의 토정비결 항목과 통행본 조견표의 선천수 기준 계산식을 따릅니다. 토정비결은 판본마다 태세수·월건수·일진수 표가 달라, 같은 생년월일이라도 책·사이트에 따라 괘 번호가 다를 수 있습니다. 이 앱의 번호는 위에 적힌 식 그대로의 값입니다.<br>
       <b>괘사(시구) 대조 현황.</b> 전통 144괘의 괘 이름과 시구는 원문 대조가 끝난 것부터 채우고 있습니다. 현재 <b>21괘</b>의 이름이 확인됐고, 그중 시구 전문이 확인된 것은 <b>111·112·113괘</b>입니다. 대조가 끝나지 않은 괘는 시구 대신 세 숫자(상·중·하괘)의 조합 해설을 보여줍니다. 조합 해설은 전통 원문을 옮긴 것이 아니라, 괘의 구조에서 규칙으로 풀어 쓴 현대 한국어 해설입니다.<br>
-      <b>월별 풀이.</b> 전통 토정비결은 한 괘에 정월부터 12월까지 달마다 4언3구 풀이가 붙는다고 한국민족문화대백과사전이 설명합니다(괘상·괘사·월별 길흉 합계 6,480구). 이 앱은 괘별 월별 원문을 공개 판본에서 대조하지 못했기 때문에, 원문 구절을 옮기지 않습니다. 대신 상·중·하괘의 뜻과 해당 월의 절기·월건을 근거로 규칙으로 풀어 쓴 <b>현대 해설</b>을 보여줍니다. 월별 카드와 한 해 총운 문장도 같은 방식의 현대 해설이며, 모호한 말만으로 끝내지 않고 무엇을, 언제, 어떻게 하면 되는지 행동으로 적었습니다. 원문 월별 구절은 대조가 끝나면 그때 붙입니다.
+      <b>월별 풀이.</b> 전통 토정비결은 한 괘에 정월부터 12월까지 달마다 4언3구 풀이가 붙는다고 한국민족문화대백과사전이 설명합니다(괘상·괘사·월별 길흉 합계 6,480구). 이 앱은 괘별 월별 원문을 공개 판본에서 대조하지 못했기 때문에, 원문 구절을 옮기지 않습니다. 대신 상·중·하괘의 뜻과 해당 월의 절기·월건을 근거로 규칙으로 풀어 쓴 <b>현대 해설</b>을 보여줍니다. 월별 풀이는 <b>양력 1월부터 12월까지 달마다 따로 나눠</b> 보여줍니다. 각 양력 달의 풀이는 그 달 15일이 들어 있는 음력 달의 월건·절기를 기준으로 풀어 썼습니다(예: 양력 2월 15일이 음력 정월에 들면, 양력 2월 풀이는 음력 정월의 월건을 씁니다). 월별 카드와 한 해 총운 문장도 같은 방식의 현대 해설이며, 모호한 말만으로 끝내지 않고 무엇을, 언제, 어떻게 하면 되는지 행동으로 적었습니다. 원문 월별 구절은 대조가 끝나면 그때 붙입니다.
     </p>
   </div>
 
@@ -359,6 +359,21 @@ function monthReading(r,m,targetY){
     +monthDomainText(m)+' '+HA_MONTH[r.ha];
   if(m===r.lunar.month) t+=' 이 달은 음력 생일이 있는 달입니다. 생일 전에는 약속과 지출을 줄이고, 생일 이후에 미뤄둔 연락을 하세요.';
   return {name:MONTH_NAMES[m-1],wg: wg,mdays: mdays,tempo: tempo,text: t,act: sm.act};}
+/* 양력 월별 풀이: 양력 달마다 문단을 나눈다. 각 양력 달은 그 달 15일이
+   들어 있는 음력 달을 기준으로 삼는다(월건·흐름·행동은 그 음력 달의 것).
+   절기는 양력 달 기준이다. 예: 양력 2월은 입춘·우수. */
+const SOLAR_JEOLGI=[['소한','대한'],['입춘','우수'],['경칩','춘분'],['청명','곡우'],['입하','소만'],['망종','하지'],['소서','대서'],['입추','처서'],['백로','추분'],['한로','상강'],['입동','소설'],['대설','동지']];
+const SOLAR_DAYS=[31,28,31,30,31,30,31,31,30,31,30,31];
+function solarMonthDays(y,m){return m===2?(((y%4===0&&y%100!==0)||y%400===0)?29:28):SOLAR_DAYS[m-1];}
+function solarMonthReading(r,sm,targetY){
+  const mid=korLunar.toLunar(targetY,sm,15);
+  const lm=mid.month, ly=mid.year;
+  const mr=monthReading(r,lm,ly);
+  const sjg=SOLAR_JEOLGI[sm-1];
+  let text=mr.text.replace(/^음력 \d+월의 절기는 [^.]+\. /,'양력 '+sm+'월의 절기는 '+sjg[0]+'·'+sjg[1]+'입니다. ');
+  return {solarMonth:sm,lunarMonth:lm,lunarYear:ly,isLeap:!!mid.isLeapMonth,
+    lunarName:mr.name,wg:mr.wg,tempo:mr.tempo,text:text,act:mr.act,
+    jeolgi:sjg,days:solarMonthDays(targetY,sm)};}
 function calcTojeong(birth, targetY){
   /* birth: {solar:{y,m,d}} 또는 {lunar:{y,m,d,leap}} */
   let lunar;
@@ -438,10 +453,10 @@ if(typeof document!=='undefined'){
   }
   function monthSummaryHTML(r){
     const move=[], tidy=[];
-    for(let m=1;m<=12;m++){
-      const t=monthReading(r,m,targetYear).tempo;
-      if(t.indexOf('움직')>=0||t.indexOf('가장 바쁜')>=0||t.indexOf('본격적')>=0||t.indexOf('방향이 바뀌는')>=0) move.push(MONTH_NAMES[m-1]);
-      else if(t.indexOf('준비')>=0||t.indexOf('정리')>=0||t.indexOf('기다리며')>=0||t.indexOf('속도를 낮추는')>=0||t.indexOf('조심스럽게')>=0||t.indexOf('기초')>=0) tidy.push(MONTH_NAMES[m-1]);
+    for(let sm=1;sm<=12;sm++){
+      const t=solarMonthReading(r,sm,targetYear).tempo;
+      if(t.indexOf('움직')>=0||t.indexOf('가장 바쁜')>=0||t.indexOf('본격적')>=0||t.indexOf('방향이 바뀌는')>=0) move.push(sm+'월');
+      else if(t.indexOf('준비')>=0||t.indexOf('정리')>=0||t.indexOf('기다리며')>=0||t.indexOf('속도를 낮추는')>=0||t.indexOf('조심스럽게')>=0||t.indexOf('기초')>=0) tidy.push(sm+'월');
     }
     const list=a=>a.length?a.join(' · '):'해당하는 달이 없습니다';
     return '<div class="subsec"><h3>움직이기 좋은 달 · 정리하는 달</h3><p class="sub2">현대 해설 — 아래 월별 풀이의 달 흐름(tempo)에서 가른 것입니다. 달을 새로 지어낸 것이 아닙니다.</p>'
@@ -451,15 +466,13 @@ if(typeof document!=='undefined'){
   }
   function monthlyHTML(r){
     const now=new Date();
-    let lunarNow=null;
-    try{ lunarNow=korLunar.toLunar(now.getFullYear(),now.getMonth()+1,now.getDate()); }catch(e){}
-    const isThisYear = lunarNow && lunarNow.year===targetYear;
-    let h='<h2 style="margin-top:20px">월별 풀이<span class="sub">현대 해설 — 전통 원문 구절이 아닙니다. 한 괘에 붙은 12개월 풀이를, 상·중·하괘의 뜻과 해당 월의 절기·월건을 근거로 그 달의 행동으로 풀어 썼습니다. 월은 음력 기준입니다.</span></h2><div class="months">';
-    for(let m=1;m<=12;m++){
-      const mr=monthReading(r,m,targetYear);
-      const isNow = isThisYear && lunarNow.month===m;
-      h+='<div class="month"><h3>음력 '+m+'월 · '+mr.name+(isNow?'<span class="now">이번 달</span>':'')+'</h3>'
-        +'<div class="m-meta">월건 '+mr.wg+' · '+(mr.mdays===30?'큰달(30일)':'작은달(29일)')+' · 절기 '+MONTH_JEOLGI[m-1][0]+'·'+MONTH_JEOLGI[m-1][1]+'</div>'
+    const isThisYear = now.getFullYear()===targetYear;
+    let h='<h2 style="margin-top:20px">월별 풀이 — 양력 1월~12월<span class="sub">현대 해설 — 전통 원문 구절이 아닙니다. 양력 달마다 문단을 나눠, 상·중·하괘의 뜻과 해당 월의 절기·월건을 근거로 그 달의 행동으로 풀어 썼습니다. 각 양력 달의 풀이는 그 달 15일이 들어 있는 음력 달을 기준으로 합니다.</span></h2><div class="months">';
+    for(let sm=1;sm<=12;sm++){
+      const mr=solarMonthReading(r,sm,targetYear);
+      const isNow = isThisYear && (now.getMonth()+1)===sm;
+      h+='<div class="month"><h3>양력 '+sm+'월 · 음력 '+mr.lunarMonth+'월('+mr.lunarName+')'+(mr.isLeap?' · 윤달':'')+(isNow?'<span class="now">이번 달</span>':'')+'</h3>'
+        +'<div class="m-meta">월건 '+mr.wg+' · 양력 '+mr.days+'일 · 절기 '+mr.jeolgi[0]+'·'+mr.jeolgi[1]+'</div>'
         +'<div class="m-tempo">'+mr.tempo+'</div>'
         +'<p>'+mr.text+'</p>'
         +'<div class="act"><b>이 달 한 가지 행동</b> · '+mr.act+'</div></div>';
