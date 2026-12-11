@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>토정비결 — 2027 신년운세</title>
+<title>토정비결</title>
 <style>
   :root{
     --ink:#1c1a17; --paper:#f7f2e9; --card:#fffdf7; --line:#e2d9c6;
@@ -122,12 +122,8 @@
       <div><label>일</label><input id="bd" type="number" inputmode="numeric" value="15" min="1" max="31"></div>
     </div>
     <label class="check" id="leapRow" style="display:none"><input id="leap" type="checkbox"> 윤달에 태어났습니다</label>
-    <label>운세를 볼 해</label>
-    <div class="years" id="years">
-      <button type="button" data-y="2026">2026년</button>
-      <button type="button" data-y="2027" class="on">2027년</button>
-      <button type="button" data-y="2028">2028년</button>
-    </div>
+    <label for="targetYear">운세를 볼 해</label>
+    <select id="targetYear" aria-label="운세를 볼 해"></select>
     <button class="go" id="go" type="button">괘 보기</button>
     <button class="example" id="example" type="button">예시로 보기 — 양력 1990년 5월 15일생의 2027년 괘 (463괘)</button>
     <p class="err" id="err"></p>
@@ -309,11 +305,11 @@ if(typeof document!=='undefined'){
   function setMode(m){mode=m;$('tabSolar').classList.toggle('on',m==='solar');$('tabLunar').classList.toggle('on',m==='lunar');$('leapRow').style.display=m==='lunar'?'flex':'none';}
   $('tabSolar').onclick=()=>setMode('solar');
   $('tabLunar').onclick=()=>setMode('lunar');
-  document.querySelectorAll('#years button').forEach(b=>b.onclick=()=>{
-    document.querySelectorAll('#years button').forEach(x=>x.classList.remove('on'));
-    b.classList.add('on');targetYear=+b.dataset.y;});
+  const ty=$('targetYear');
+  for(let y=2026;y<=2049;y++){const o=document.createElement('option');o.value=y;o.textContent=y+'년';if(y===2027)o.selected=true;ty.appendChild(o);}
+  ty.onchange=()=>{targetYear=+ty.value;};
   $('example').onclick=()=>{setMode('solar');$('by').value=1990;$('bm').value=5;$('bd').value=15;targetYear=2027;
-    document.querySelectorAll('#years button').forEach(x=>x.classList.toggle('on',+x.dataset.y===2027));
+    $('targetYear').value=2027;
     run();window.scrollTo({top:$('result').offsetTop-12,behavior:'smooth'});};
   function run(){
     const err=$('err');err.classList.remove('show');
