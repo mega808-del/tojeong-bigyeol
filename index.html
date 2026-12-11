@@ -15,26 +15,26 @@
 <title>토정비결</title>
 <style>
   :root{
-    --ink:#1c1a17; --paper:#f7f2e9; --card:#fffdf7; --line:#e2d9c6;
-    --red:#a63a2a; --blue:#1f3a5c; --gold:#6b5316; --muted:#4f4a3e;
+    --ink:#141210; --paper:#f7f2e9; --card:#fffdf7; --line:#e2d9c6;
+    --red:#a63a2a; --blue:#1f3a5c; --gold:#6b5316; --muted:#3f3a30;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);
     font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
-    font-size:17px;font-weight:500;line-height:1.75;letter-spacing:-.01em;
+    font-size:17px;font-weight:600;line-height:1.75;letter-spacing:-.01em;
     -webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
   h1,.gwae-num .n,.verse .han{font-family:"Noto Serif KR",serif}
   .wrap{max-width:640px;margin:0 auto;padding:20px 16px 64px}
   header{text-align:center;padding:18px 0 6px}
   header .seal{display:inline-block;border:2px solid var(--red);color:var(--red);
     border-radius:6px;padding:2px 10px;font-size:14px;font-weight:800;letter-spacing:.3em;margin-bottom:12px}
-  h1{margin:0;font-size:34px;letter-spacing:.18em;font-weight:700}
+  h1{margin:0;font-size:34px;letter-spacing:.18em;font-weight:800}
   h1 small{display:block;font-size:14px;letter-spacing:.2em;color:var(--muted);margin-top:8px;font-weight:700}
-  .lede{text-align:center;color:var(--muted);font-size:15px;font-weight:600;line-height:1.8;margin:10px 0 0}
+  .lede{text-align:center;color:var(--muted);font-size:15px;font-weight:700;line-height:1.8;margin:10px 0 0}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
     padding:18px;margin-top:16px;box-shadow:0 1px 4px rgba(60,45,20,.06)}
   .card h2{margin:0 0 12px;font-size:19px;font-weight:800;letter-spacing:.04em}
-  .card h2 .sub{display:block;font-size:14px;color:var(--muted);font-weight:600;letter-spacing:0;margin-top:4px;line-height:1.7}
+  .card h2 .sub{display:block;font-size:14px;color:var(--muted);font-weight:700;letter-spacing:0;margin-top:4px;line-height:1.7}
   .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px}
   .seg button{flex:1;padding:11px 0;border:0;background:transparent;font:inherit;font-size:16px;font-weight:700;cursor:pointer;color:var(--muted)}
   .seg button.on{background:var(--ink);color:#fff}
@@ -43,7 +43,7 @@
   .row>*{flex:1;min-width:0}
   select,input[type=number]{width:100%;padding:11px 10px;border:1px solid var(--line);
     border-radius:10px;background:#fff;font:inherit;font-size:17px;font-weight:700;color:var(--ink)}
-  .check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px;font-weight:600;color:var(--ink)}
+  .check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px;font-weight:700;color:var(--ink)}
   .check input{width:18px;height:18px;accent-color:var(--red)}
   .years{display:flex;gap:8px;flex-wrap:wrap}
   .years button{padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;
@@ -59,44 +59,55 @@
   /* result */
   #result{display:none}
   .gwae-num{text-align:center;padding:8px 0 2px}
-  .gwae-num .n{font-size:64px;font-weight:700;letter-spacing:.06em;line-height:1;color:var(--red)}
+  .gwae-num .n{font-size:64px;font-weight:800;letter-spacing:.06em;line-height:1;color:var(--red)}
   .gwae-num .n small{font-size:26px}
   .gwae-num .name{font-size:20px;font-weight:700;margin-top:8px;letter-spacing:.04em}
-  .gwae-num .name span{color:var(--muted);font-size:15px;font-weight:600}
+  .gwae-num .name span{color:var(--muted);font-size:15px;font-weight:700}
   .layers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
   .layer{border:1px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center}
-  .layer .k{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.05em}
+  .layer .k{font-size:14px;font-weight:800;color:var(--muted);letter-spacing:.05em}
   .layer .v{font-size:26px;font-weight:700;margin:4px 0}
-  .layer .t{font-size:14px;font-weight:600;line-height:1.6}
-  .reading{font-size:17px;font-weight:600;line-height:1.95;margin:6px 0 0}
+  .layer .t{font-size:14px;font-weight:700;line-height:1.6}
+  .reading{font-size:17px;font-weight:700;line-height:1.95;margin:6px 0 0}
   .reading b{color:var(--red)}
   .verse{border-left:3px solid var(--red);padding:2px 0 2px 14px;margin-top:12px}
   .verse .han{font-size:18px;font-weight:800;letter-spacing:.06em;line-height:1.8}
-  .verse .kor{font-size:15px;font-weight:600;color:var(--muted);line-height:1.8;margin-top:4px}
-  .verse .tag{display:inline-block;font-size:12px;font-weight:800;color:var(--red);border:1px solid var(--red);
+  .verse .kor{font-size:15px;font-weight:700;color:var(--muted);line-height:1.8;margin-top:4px}
+  .verse .tag{display:inline-block;font-size:14px;font-weight:800;color:var(--red);border:1px solid var(--red);
     border-radius:999px;padding:1px 8px;margin-bottom:8px;letter-spacing:.1em}
   details{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
   summary{cursor:pointer;font-size:15px;font-weight:800}
-  .trace{font-size:15px;font-weight:600;line-height:2;margin-top:10px}
+  .trace{font-size:15px;font-weight:700;line-height:2;margin-top:10px}
   .trace .step{border-bottom:1px solid #f0eadd;padding:8px 0}
   .trace .step:last-child{border-bottom:0}
   .trace code{background:#f3ecdc;border-radius:6px;padding:1px 7px;font-family:inherit}
-  .trace .note{color:var(--muted);font-size:14px;font-weight:600;line-height:1.8}
-  .list{font-size:15px;font-weight:600;line-height:2}
+  .trace .note{color:var(--muted);font-size:14px;font-weight:700;line-height:1.8}
+  .list{font-size:15px;font-weight:700;line-height:2}
   .list b{color:var(--red)}
-  .foot{font-size:14px;font-weight:600;color:var(--muted);line-height:1.9;margin-top:16px}
+  .foot{font-size:14px;font-weight:700;color:var(--muted);line-height:1.9;margin-top:16px}
   .foot b{color:var(--ink)}
   .again{width:100%;margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:12px;
     background:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
   .months{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
   .month{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
   .month h3{margin:0;font-size:17px;font-weight:800;letter-spacing:.02em}
-  .month h3 .now{display:inline-block;font-size:11px;color:#fff;background:var(--red);border-radius:999px;padding:2px 8px;margin-left:6px;letter-spacing:0;vertical-align:2px}
-  .month .m-meta{font-size:14px;font-weight:600;color:var(--muted);margin-top:5px;line-height:1.7}
+  .month h3 .now{display:inline-block;font-size:14px;font-weight:800;color:#fff;background:var(--red);border-radius:999px;padding:2px 8px;margin-left:6px;letter-spacing:0;vertical-align:2px}
+  .month .m-meta{font-size:14px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.7}
   .month .m-tempo{font-size:14px;color:var(--gold);font-weight:800;margin-top:8px}
-  .month p{font-size:16px;font-weight:600;line-height:1.9;margin:6px 0 0}
-  .month .act{margin-top:10px;padding:10px 12px;background:#f7f2e9;border-radius:10px;font-size:15px;font-weight:600;line-height:1.8}
+  .month p{font-size:16px;font-weight:700;line-height:1.9;margin:6px 0 0}
+  .month .act{margin-top:10px;padding:10px 12px;background:#f7f2e9;border-radius:10px;font-size:15px;font-weight:700;line-height:1.8}
   .month .act b{color:var(--red)}
+
+  .subsec{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+  .subsec h3{margin:0 0 10px;font-size:18px;font-weight:800;letter-spacing:.02em}
+  .subsec .sub2{font-size:14px;font-weight:700;color:var(--muted);line-height:1.7;margin:-6px 0 10px}
+  .field{margin-top:12px}
+  .field h4{margin:0;font-size:17px;font-weight:800}
+  .field p{font-size:16px;font-weight:700;line-height:1.9;margin:6px 0 0}
+  .sumline{font-size:16px;font-weight:700;line-height:1.9;margin:8px 0 0}
+  .sumline b{color:var(--red)}
+  .guide-list{font-size:16px;font-weight:700;line-height:2}
+  .guide-list b{color:var(--red)}
   @media (max-width:380px){ .layers{grid-template-columns:1fr} h1{font-size:30px} }
 </style>
 </head>
@@ -117,9 +128,9 @@
       <button id="tabLunar" type="button">음력으로 입력</button>
     </div>
     <div class="row">
-      <div><label>태어난 해</label><input id="by" type="number" inputmode="numeric" value="1990" min="1900" max="2100"></div>
-      <div><label>월</label><input id="bm" type="number" inputmode="numeric" value="5" min="1" max="12"></div>
-      <div><label>일</label><input id="bd" type="number" inputmode="numeric" value="15" min="1" max="31"></div>
+      <div><label>태어난 해</label><input id="by" type="number" inputmode="numeric" placeholder="1990" min="1900" max="2100"></div>
+      <div><label>월</label><input id="bm" type="number" inputmode="numeric" placeholder="5" min="1" max="12"></div>
+      <div><label>일</label><input id="bd" type="number" inputmode="numeric" placeholder="15" min="1" max="31"></div>
     </div>
     <label class="check" id="leapRow" style="display:none"><input id="leap" type="checkbox"> 윤달에 태어났습니다</label>
     <label for="targetYear">운세를 볼 해</label>
@@ -127,6 +138,21 @@
     <button class="go" id="go" type="button">괘 보기</button>
     <button class="example" id="example" type="button">예시로 보기 — 양력 1990년 5월 15일생의 2027년 괘 (463괘)</button>
     <p class="err" id="err"></p>
+  </div>
+
+
+  <div class="card">
+    <h2>이 앱으로 무엇을 볼 수 있나요
+      <span class="sub">생년월일만 넣으면, 아래 다섯 가지를 한 번에 보여줍니다.</span>
+    </h2>
+    <div class="guide-list">
+      <b>한 해 총운</b> — 상괘·중괘·하괘 세 숫자로 세운 괘와 한 해의 바탕·전개·마무리를 행동으로 적었습니다.<br>
+      <b>분야별 풀이</b> — 돈, 일·직장, 사람 관계, 건강 네 분야를 상괘에 따라 따로 풀었습니다.<br>
+      <b>분기별 흐름</b> — 1~3월, 4~6월, 7~9월, 10~12월을 중괘 흐름에 따라 나눠 적었습니다.<br>
+      <b>12개월 월별 풀이</b> — 음력 정월부터 섣달까지, 달마다 월건·절기·큰달/작은달과 '이 달 한 가지 행동'을 보여줍니다.<br>
+      <b>계산 과정 공개</b> — 괘 번호가 어디서 왔는지, 계산식을 결과 화면에서 전부 펼쳐 볼 수 있습니다.
+    </div>
+    <p class="foot">아래 풀이는 전통 원문 구절을 옮긴 것이 아니라, 상·중·하괘의 뜻과 절기·월건을 근거로 풀어 쓴 <b>현대 해설</b>입니다. 원문 대조가 끝난 괘 이름과 시구만 따로 표시합니다.</p>
   </div>
 
   <div id="result"></div>
@@ -183,6 +209,71 @@ const HA_TXT={
  1:['끝낸 일로 마무리하는 해','10~12월에는 올해 시작한 일을 끝내는 데 집중하세요. 끝낼 일 목록을 만들고, 하나씩 날짜를 정해 끝내세요. 돈은 연말에 들어올 돈과 나갈 돈을 적어 확인하고, 받지 못한 돈은 12월 안에 연락하세요. 끝낸 일은 결과를 적어두면 내년 계획에 쓸 수 있습니다.'],
  2:['정리하고 다음 방향을 정하는 해','10~12월에는 정리하고 다음 방향을 정하세요. 계속할 일과 그만둘 일을 나눠 적고, 그만둘 일은 날짜를 정해 정리하세요. 돈은 정기 지출을 확인해 줄이고, 새 지출은 내년으로 미루세요. 내년 계획은 12월에 하루를 정해 적으세요.'],
  3:['내년 준비를 남기는 해','10~12월에는 당장 결과가 적어도 내년을 준비하세요. 배울 것, 모을 자료, 만날 사람을 목록으로 적고, 12월 안에 첫 단계를 하나만 하세요. 돈은 큰 지출을 미루고, 내년 준비에 쓸 돈을 따로 떼어두세요. 몸과 생활 리듬을 먼저 정리하세요.']};
+
+/* ---- 분야별·분기별·세 숫자 풀이: 현대 해설 (전통 원문 구절이 아님) ----
+   상괘(한 해의 바탕) · 중괘(한 해의 전개) · 하괘(마무리 방향)의 뜻을
+   돈·일·사람·건강, 분기별 흐름, 세 숫자의 의미로 풀어 쓴 것이다.
+   원문 구절을 지어내지 않았다. */
+const FIELD_TXT={
+1:{money:['새로 시작하는 일에 쓰는 돈은 한 달 생활비 안에서 정하고, 시작 전에 필요한 물건 목록을 적어 한 번에 사세요.','1~3월에는 신청비·가입비처럼 시작 비용을 먼저 쓰고, 4월 이후 큰 지출은 시작이 자리 잡은 뒤에 결정하세요.'],
+work:['1~3월에 미뤄둔 지원·제안을 먼저 내고, 새로운 업무는 맡기 전에 마감 날짜와 담당자를 글로 확인하세요.','처음 맡는 일은 2주 단위로 진도를 적어 보고, 막히면 그 주의 금요일에 담당자에게 물어보세요.'],
+people:['처음 만나는 사람에게는 목적과 시간을 정해 먼저 연락하고, 만난 뒤 3일 안에 다음 약속 날짜를 문자로 정하세요.','약속은 한 달에 새로 세 개까지만 잡고, 기존 약속을 먼저 지키세요.'],
+health:['새 일을 시작하면 수면 시간이 줄기 쉬우니, 잠자는 시간을 먼저 정하고 일정을 그 뒤에 채우세요.','1~3월에는 주 2회 30분 걷기를 일정에 넣고, 몸이 피곤하면 새 약속을 다음 주로 미루세요.']},
+2:{money:['돈은 매달 같은 날짜에 저축과 지출을 확인하고, 빚이나 할부는 새로 늘리지 마세요.','1~6월에는 정기 지출 목록을 만들어 쓰지 않는 구독부터 끊고, 남은 돈은 따로 떼어두세요.'],
+work:['1~6월에는 새 일을 늘리기보다 지금 하는 일의 순서와 기록을 정리하세요.','맡은 일은 마감 날짜 순으로 적고, 끝낸 일은 매주 금요일에 한 장으로 정리해 두세요.'],
+people:['약속을 줄이고 이미 약속한 일부터 끝내세요.','연락이 뜸해진 사람에게는 1~3월 안에 안부 문자 한 번을 보내고, 답이 오면 그때 약속 날짜를 정하세요.'],
+health:['수면과 식사 시간을 일정하게 유지하고, 1~3월에는 건강검진 날짜를 먼저 잡으세요.','몸이 피곤하면 약속을 줄이고, 수면 시간을 먼저 확보하세요.']},
+3:{money:['이직·이사·일정 변경이 생기면 날짜·비용·계약 조건을 글로 적어 비교한 뒤에 결정하세요.','1~6월에는 이동과 변경에 쓰는 돈을 따로 떼어두고, 중요한 서류는 사본을 만들어 두세요.'],
+work:['자리나 일정이 바뀌면 새 담당자와 인수인계 목록을 첫 주 안에 글로 나누세요.','바뀌는 업무는 마감 날짜를 다시 확인하고, 급한 일부터 하루 단위로 정리하세요.'],
+people:['바뀌는 일정은 함께 일하는 사람에게 날짜가 정해지는 즉시 알리세요.','이사나 이직 소식은 가까운 사람부터 직접 알리고, 새 환경에서는 첫 달에 세 사람과 점심 약속을 잡으세요.'],
+health:['이동이 잦은 해에는 잠자는 장소가 바뀌어도 기상 시간은 그대로 유지하세요.','1~6월에는 이동 전날 짐과 서류를 미리 챙기고, 피곤한 날에는 약속을 다음 날로 미루세요.']},
+4:{money:['돈은 들어온 돈과 나간 돈을 월말에 정리하고, 받지 못한 돈이 있으면 날짜를 정해 먼저 연락하세요.','1~3월에 지난해 지출을 정리해 올해 쓸 돈을 정하고, 큰 지출은 4월 이후로 미루세요.'],
+work:['1~3월에 지난해에 시작한 일을 끝낼 목록을 만들고, 4~9월에 하나씩 끝내세요.','끝낸 일은 결과를 한 줄로 적어두고, 새 일은 기존 일이 끝난 뒤에 받으세요.'],
+people:['끝내지 못한 약속은 새로 만들지 말고, 기존 약속의 날짜부터 다시 정하세요.','오래 미뤄둔 연락은 1~3월 안에 먼저 하고, 답이 없으면 한 번 더 연락한 뒤 다음으로 넘기세요.'],
+health:['정리할 일이 많은 해에는 하루 일정을 세 가지 이하로 정하고, 저녁에는 다음 날 할 일을 적어두세요.','4~9월에는 주 2회 30분 걷기를 유지하고, 피곤하면 일정 하나를 비우세요.']},
+5:{money:['돈 거래나 보증은 그 자리에서 결정하지 말고, 조건을 적어 하루 뒤에 답하세요.','약속과 함께 돈이 오가면 금액과 날짜를 문자로 남기고, 빌려주는 돈은 돌려받을 날짜를 먼저 정하세요.'],
+work:['약속·돈·일의 내용은 말로만 하지 말고 문자로 남기세요.','회의가 끝나면 정한 내용을 당일 문자로 정리해 보내고, 담당자와 마감 날짜를 다시 확인하세요.'],
+people:['만나는 사람이 많은 해에는 약속 전에 목적과 시간을 문자로 정하세요.','말을 줄이고 들은 내용은 메모해 두고, 중요한 약속은 하루 전에 다시 확인하세요.'],
+health:['약속이 많은 해에는 식사 시간을 거르지 말고, 모임이 있는 날에는 낮에 물을 충분히 마시세요.','피곤한 날에는 저녁 약속을 다음 주로 미루고, 수면 시간을 먼저 확보하세요.']},
+6:{money:['돈은 큰 지출 전에 2주 동안 지출을 적어보고, 꼭 필요한 지출만 남기세요.','정기 지출은 1~3월에 한 번 정리하고, 새 할부는 조건을 글로 비교한 뒤에 결정하세요.'],
+work:['일이 막히면 같은 방법으로 밀어붙이지 말고, 일정·비용·담당자를 하나씩 바꿔보세요.','막힌 일은 3일 안에 담당자와 다시 이야기하고, 마감 날짜를 현실에 맞게 다시 정하세요.'],
+people:['조정이 필요한 일은 상대에게 날짜와 대안을 함께 적어 보내세요.','의견이 다르면 그 자리에서 결론을 내지 말고, 하루 뒤에 다시 만나 이야기하세요.'],
+health:['몸이 피곤하면 약속을 줄이고, 수면 시간을 먼저 확보하세요.','1~3월에는 건강검진 날짜를 잡고, 몸에 이상이 느껴지면 그 주 안에 병원 예약을 하세요.']},
+7:{money:['돈은 새 지출을 만들지 말고, 정기 지출부터 확인해 줄이세요.','1~3월에 구독과 자동 결제를 정리하고, 큰 지출은 4월 이후에 조건을 다시 보고 결정하세요.'],
+work:['새 일을 시작하기보다 지금 하는 일을 줄이고, 하루 일정에 빈 시간을 넣으세요.','맡은 일은 마감 날짜 순으로 세 가지까지만 남기고, 나머지는 다음 달로 넘기세요.'],
+people:['약속을 줄이고 가까운 사람과 천천히 만나세요.','연락이 뜸해진 사람에게는 1~6월 안에 안부 문자 한 번을 보내고, 답이 오면 그때 날짜를 정하세요.'],
+health:['몸에 이상이 느껴지면 병원 예약을 미루지 말고, 그 주 안에 받으세요.','수면 시간을 먼저 정하고, 1~3월에는 주 2회 30분 걷기를 일정에 넣으세요.']},
+8:{money:['돈은 들어오는 돈이 늘어나도 지출 한도를 그대로 두고, 남는 돈은 따로 떼어두세요.','제안이 들어오면 보수와 날짜를 글로 확인한 뒤에 받고, 큰 지출은 3일 뒤에 다시 생각하고 결정하세요.'],
+work:['제안이 들어오면 날짜·역할·보수를 글로 확인한 뒤에 받으세요.','새 일은 한 번에 하나씩 맡고, 맡은 일은 마감 날짜를 달력에 적어 매주 확인하세요.'],
+people:['활동 범위가 넓어지면 만나는 사람이 늘어나니, 약속 전에 목적과 시간을 문자로 정하세요.','새로 만난 사람에게는 3일 안에 다음 약속 날짜를 정하고, 연락처를 바로 저장하세요.'],
+health:['활동이 늘면 피로가 쌓이기 쉬우니, 수면 시간을 먼저 정하고 일정에 빈 시간을 넣으세요.','욕심이 생기면 그 자리에서 결정하지 말고, 3일 뒤에 다시 생각하세요.']}};
+const QUARTER_TXT={
+1:['1~3월에는 신청·연락·시작을 먼저 하세요. 미뤄둔 일을 목록으로 적고, 한 주에 하나씩 보내세요.','4~6월에는 시작한 일의 일정을 매주 확인하세요. 진도가 느린 일은 담당자에게 날짜를 다시 물어보고, 마감 날짜를 달력에 다시 적으세요.','7~9월에는 새로 시작하는 일을 줄이고, 시작한 일을 끝내는 데 집중하세요. 돈은 상반기에 정한 한도를 그대로 유지하세요.','10~12월에는 끝낼 일부터 정리하세요. 받지 못한 돈과 서류가 있는지 월말에 확인하고, 새 약속은 내년으로 넘기세요.'],
+2:['1~3월에는 준비할 목록을 만들고 자료를 모으세요. 필요한 서류와 연락처를 한곳에 모아두고, 일정은 주 단위로 나누세요.','4~6월에는 가장 바쁜 시기입니다. 약속을 몰아넣지 말고, 하루 일정을 세 가지 이하로 정하세요.','7~9월에도 바쁜 흐름이 이어지니, 매주 금요일에 다음 주 일정을 미리 정하세요. 피곤하면 약속 하나를 비우세요.','10~12월에는 결과를 확인하고, 받지 못한 돈과 서류가 있는지 월말에 점검하세요. 내년 계획은 12월에 하루를 정해 적으세요.'],
+3:['1~3월에는 서두르지 말고, 시작한 일의 순서와 조건을 다시 확인하세요. 자료를 모으고, 연락할 사람 목록을 만드세요.','4~6월에는 조건과 날짜를 확인하며 준비하세요. 큰 결정은 7월 이후로 미루고, 작은 일부터 하나씩 끝내세요.','7~9월부터 막혔던 일이 풀리기 시작하니, 그때 연락과 신청을 다시 하세요. 미뤄둔 제안은 날짜를 정해 보내세요.','10~12월에는 끝낼 일을 정하고, 새 약속은 내년으로 넘기세요. 올해 시작한 일의 결과를 한 장으로 정리하세요.'],
+4:['1~3월에는 달마다 흐름이 다릅니다. 일이 잘 풀리는 달에는 신청과 연락을 먼저 하고, 흐름이 느린 달에는 정리와 준비를 하세요.','4~6월에도 달이 바뀔 때마다 일정과 돈을 다시 확인하세요. 잘 풀리는 달에도 지출 한도를 바꾸지 마세요.','7~9월에는 흐름이 빠른 달에 연락과 신청을 몰아넣지 말고, 한 주에 하나씩 하세요. 느린 달에는 큰 결정을 미루세요.','10~12월에는 달마다 일정을 다시 정하고, 끝낼 일부터 정리하세요. 돈은 월말에 한 번씩 확인하세요.'],
+5:['1~3월에는 매달 같은 요일에 일정·돈·건강을 확인하는 습관을 만드세요. 돈은 매달 같은 금액을 저축하세요.','4~6월에도 같은 습관을 이어가세요. 지출은 월말에 한 번만 정리하고, 약속은 정해진 것부터 지키세요.','7~9월에는 큰 오르내림이 적으니, 배울 것과 모을 자료를 목록으로 적고 한 달에 하나씩 하세요.','10~12월에는 올해 이어온 일을 정리하고, 계속할 일과 그만둘 일을 나눠 적으세요. 내년 계획은 12월에 하루를 정해 적으세요.'],
+6:['1~3월에는 서두르지 말고, 조건과 날짜를 확인하며 준비하세요. 연락할 사람과 신청할 일의 목록을 만드세요.','4~6월에도 준비를 이어가세요. 큰 지출은 미루고, 필요한 자료를 한곳에 모아두세요.','7~9월에는 준비한 일을 하나씩 끝내세요. 돈은 9월까지 큰 지출을 미루고, 조건을 글로 확인하세요.','10~12월에 분위기가 바뀌면, 미뤄둔 연락과 신청을 다시 하세요. 바뀐 조건을 글로 확인한 뒤에 결정하세요.']};
+const SANG_DETAIL={
+1:'상괘는 세는 나이와 그 해 태세수로 정하며, 한 해의 바탕을 정합니다. 새로 시작하는 해입니다. 1~3월에 미뤄둔 일을 먼저 내고, 큰 결정은 내용을 글로 적어 하루 뒤에 다시 보세요.',
+2:'상괘는 세는 나이와 그 해 태세수로 정하며, 한 해의 바탕을 정합니다. 기반을 다지는 해입니다. 1~6월에는 새 일을 늘리기보다 지금 하는 일의 순서와 기록을 정리하세요.',
+3:'상괘는 세는 나이와 그 해 태세수로 정하며, 한 해의 바탕을 정합니다. 자리와 일정이 바뀌는 해입니다. 변경이 생기면 날짜·비용·계약 조건을 글로 적어 비교한 뒤에 결정하세요.',
+4:'상괘는 세는 나이와 그 해 태세수로 정하며, 한 해의 바탕을 정합니다. 마무리와 정산이 중심인 해입니다. 1~3월에 끝낼 목록을 만들고, 4~9월에 하나씩 끝내세요.',
+5:'상괘는 세는 나이와 그 해 태세수로 정하며, 한 해의 바탕을 정합니다. 사람을 많이 만나는 해입니다. 약속·돈·일의 내용을 문자로 남기고, 돈 거래는 그 자리에서 결정하지 마세요.',
+6:'상괘는 세는 나이와 그 해 태세수로 정하며, 한 해의 바탕을 정합니다. 조정할 일이 이어지는 해입니다. 일이 막히면 일정·비용·담당자를 하나씩 바꿔보세요.',
+7:'상괘는 세는 나이와 그 해 태세수로 정하며, 한 해의 바탕을 정합니다. 속도를 낮추는 해입니다. 새 일보다 지금 하는 일을 줄이고, 하루 일정에 빈 시간을 넣으세요.',
+8:'상괘는 세는 나이와 그 해 태세수로 정하며, 한 해의 바탕을 정합니다. 활동 범위가 넓어지는 해입니다. 제안은 날짜·역할·보수를 글로 확인한 뒤에 받으세요.'};
+const JUNG_DETAIL={
+1:'중괘는 생월의 날수와 그 달 월건수로 정하며, 한 해가 어떻게 전개되는지를 정합니다. 초반에 움직이고 후반에 정리하는 흐름입니다. 1~3월에 신청·연락·시작을 먼저 하고, 7월 이후에는 끝낼 일부터 정리하세요.',
+2:'중괘는 생월의 날수와 그 달 월건수로 정하며, 한 해가 어떻게 전개되는지를 정합니다. 중반에 가장 바쁜 흐름입니다. 1~3월에 준비하고, 4~9월에는 약속을 몰아넣지 말고 일주일 단위로 일정을 나누세요.',
+3:'중괘는 생월의 날수와 그 달 월건수로 정하며, 한 해가 어떻게 전개되는지를 정합니다. 후반에 풀리는 흐름입니다. 1~6월에는 서두르지 말고 준비하고, 7~9월부터 미뤄둔 연락과 신청을 다시 하세요.',
+4:'중괘는 생월의 날수와 그 달 월건수로 정하며, 한 해가 어떻게 전개되는지를 정합니다. 달마다 흐름이 다른 해입니다. 일이 잘 풀리는 달에는 신청과 연락을 먼저 하고, 흐름이 느린 달에는 정리와 준비를 하세요.',
+5:'중괘는 생월의 날수와 그 달 월건수로 정하며, 한 해가 어떻게 전개되는지를 정합니다. 꾸준히 이어지는 흐름입니다. 매달 같은 요일에 일정·돈·건강을 확인하고, 매달 같은 금액을 저축하세요.',
+6:'중괘는 생월의 날수와 그 달 월건수로 정하며, 한 해가 어떻게 전개되는지를 정합니다. 막판에 방향이 바뀌는 흐름입니다. 1~9월에는 조건과 날짜를 확인하며 준비하고, 10~12월에 미뤄둔 연락과 신청을 다시 하세요.'};
+const HA_DETAIL={
+1:'하괘는 음력 생일과 그날 일진수로 정하며, 한 해를 어떻게 마무리할지를 정합니다. 끝낸 일로 마무리하는 해입니다. 10~12월에 올해 시작한 일을 끝내는 데 집중하고, 끝낸 일은 결과를 적어두세요.',
+2:'하괘는 음력 생일과 그날 일진수로 정하며, 한 해를 어떻게 마무리할지를 정합니다. 정리하고 다음 방향을 정하는 해입니다. 10~12월에 계속할 일과 그만둘 일을 나눠 적고, 그만둘 일은 날짜를 정해 정리하세요.',
+3:'하괘는 음력 생일과 그날 일진수로 정하며, 한 해를 어떻게 마무리할지를 정합니다. 내년 준비를 남기는 해입니다. 10~12월에 배울 것·모을 자료·만날 사람을 목록으로 적고, 12월 안에 첫 단계를 하나만 하세요.'};
 /* 원문 대조 완료된 전통 괘사 (이름·뜻·시구). 시구는 전문이 확인된 것만 둡니다. */
 const VERSED={
  '111':{name:'유변화지의',mean:'변화가 있다는 뜻',han:'東風解凍 枯木逢春',read:'동풍해동 고목봉춘',kor:'봄바람에 얼음이 풀리고, 마른 나무가 봄을 만난다'},
@@ -308,6 +399,7 @@ if(typeof document!=='undefined'){
   const ty=$('targetYear');
   for(let y=2026;y<=2049;y++){const o=document.createElement('option');o.value=y;o.textContent=y+'년';if(y===2027)o.selected=true;ty.appendChild(o);}
   ty.onchange=()=>{targetYear=+ty.value;};
+  ['by','bm','bd'].forEach(function(id){var el=$(id);var sel=function(){try{el.select();}catch(e){}};el.addEventListener('focus',sel);el.addEventListener('click',sel);});
   $('example').onclick=()=>{setMode('solar');$('by').value=1990;$('bm').value=5;$('bd').value=15;targetYear=2027;
     $('targetYear').value=2027;
     run();window.scrollTo({top:$('result').offsetTop-12,behavior:'smooth'});};
@@ -322,6 +414,37 @@ if(typeof document!=='undefined'){
                      :calcTojeong({lunar:{y,m,d,leap:$('leap').checked}},targetYear);
     }catch(e){err.textContent=e.message;err.classList.add('show');return;}
     render(r);
+  }
+  function fieldsHTML(r){
+    const f=FIELD_TXT[r.sang];
+    const item=(t,arr)=>'<div class="field"><h4>'+t+'</h4><p>'+arr.join(' ')+'</p></div>';
+    return '<div class="subsec"><h3>분야별 풀이</h3><p class="sub2">현대 해설 — 상괘의 뜻을 돈·일·사람·건강 네 분야의 행동으로 풀어 썼습니다. 전통 원문 구절이 아닙니다.</p>'
+      +item('돈',f.money)+item('일 · 직장',f.work)+item('사람 관계',f.people)+item('건강',f.health)+'</div>';
+  }
+  function quartersHTML(r){
+    const q=QUARTER_TXT[r.jung], names=['1~3월','4~6월','7~9월','10~12월'];
+    let h='<div class="subsec"><h3>분기별 흐름</h3><p class="sub2">현대 해설 — 중괘의 흐름을 분기별로 풀어 썼습니다.</p>';
+    for(let i=0;i<4;i++) h+='<div class="field"><h4>'+names[i]+'</h4><p>'+q[i]+'</p></div>';
+    return h+'</div>';
+  }
+  function numbersHTML(r){
+    return '<div class="subsec"><h3>세 숫자 자세히</h3><p class="sub2">현대 해설 — 세 숫자가 무엇을 결정하는지 풀어 썼습니다.</p>'
+      +'<div class="field"><h4>상괘 '+r.sang+' — 한 해의 바탕</h4><p>'+SANG_DETAIL[r.sang]+'</p></div>'
+      +'<div class="field"><h4>중괘 '+r.jung+' — 한 해의 전개</h4><p>'+JUNG_DETAIL[r.jung]+'</p></div>'
+      +'<div class="field"><h4>하괘 '+r.ha+' — 마무리 방향</h4><p>'+HA_DETAIL[r.ha]+'</p></div></div>';
+  }
+  function monthSummaryHTML(r){
+    const move=[], tidy=[];
+    for(let m=1;m<=12;m++){
+      const t=monthReading(r,m,targetYear).tempo;
+      if(t.indexOf('움직')>=0||t.indexOf('가장 바쁜')>=0||t.indexOf('본격적')>=0||t.indexOf('방향이 바뀌는')>=0) move.push(MONTH_NAMES[m-1]);
+      else if(t.indexOf('준비')>=0||t.indexOf('정리')>=0||t.indexOf('기다리며')>=0||t.indexOf('속도를 낮추는')>=0||t.indexOf('조심스럽게')>=0||t.indexOf('기초')>=0) tidy.push(MONTH_NAMES[m-1]);
+    }
+    const list=a=>a.length?a.join(' · '):'해당하는 달이 없습니다';
+    return '<div class="subsec"><h3>움직이기 좋은 달 · 정리하는 달</h3><p class="sub2">현대 해설 — 아래 월별 풀이의 달 흐름(tempo)에서 가른 것입니다. 달을 새로 지어낸 것이 아닙니다.</p>'
+      +'<p class="sumline"><b>신청·연락·시작을 하기 좋은 달</b> · '+list(move)+'</p>'
+      +'<p class="sumline"><b>정리·준비를 할 달</b> · '+list(tidy)+'</p>'
+      +'<p class="sumline">나머지 달은 월별 풀이 카드에서 그 달의 흐름을 확인한 뒤, 일정과 돈을 다시 보고 결정하세요.</p></div>';
   }
   function monthlyHTML(r){
     const now=new Date();
@@ -359,6 +482,7 @@ if(typeof document!=='undefined'){
     +'<p class="reading">올해는 <b>'+sangName+'</b>입니다. '+SANG_TXT[r.sang][1]
     +' 한 해의 흐름은 <b>'+jungName+'</b> — '+JUNG_TXT[r.jung][1]
     +' 마무리는 <b>'+haName+'</b> — '+HA_TXT[r.ha][1]+'</p>'
+    +fieldsHTML(r)+quartersHTML(r)+numbersHTML(r)+monthSummaryHTML(r)
     +(v&&v.han?'<div class="verse"><span class="tag">전통 괘사 · 원문 대조 완료</span><div class="han">'+v.han+'</div><div class="kor">'+v.read+(v.kor?'<br>'+v.kor:'')+'</div></div>':'')
     +(v&&!v.han?'<p class="foot">이 괘의 이름은 원문에서 확인됐습니다. 시구는 대조가 끝나면 여기에 붙습니다.</p>':'')
     +(!v?'<p class="foot">이 괘의 전통 시구는 아직 원문 대조 중입니다. 위의 풀이는 상·중·하괘 세 숫자의 조합 해설이며, 원문 구절이 아닙니다.</p>':'')
